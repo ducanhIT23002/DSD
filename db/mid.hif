@@ -1,0 +1,557 @@
+Version 9.0 Build 132 02/25/2009 SJ Full Version
+11
+1000
+OFF
+OFF
+OFF
+ON
+ON
+ON
+FV_OFF
+Level2
+0
+0
+VRSM_ON
+VHSM_ON
+0
+-- Start Library Paths --
+-- End Library Paths --
+-- Start VHDL Libraries --
+-- End VHDL Libraries --
+# entity
+de2_top
+# storage
+db|mid.(0).cnf
+db|mid.(0).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+de2_top.v
+36e24eaec6a716e191a87737d148970
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# hierarchies {
+|
+}
+# macro_sequence
+
+# end
+# entity
+rst_sync
+# storage
+db|mid.(1).cnf
+db|mid.(1).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|rst_sync.v
+6a94cc4e223f116be39576958e102922
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# hierarchies {
+rst_sync:u_rst
+}
+# macro_sequence
+
+# end
+# entity
+gpio_system
+# storage
+db|mid.(2).cnf
+db|mid.(2).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|gpio_system.v
+831eb852b613eacbd7e2bc398247c
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# user_parameter {
+N
+21
+PARAMETER_SIGNED_DEC
+USR
+RISE_MASK
+00000000000111000000000000000001
+PARAMETER_UNSIGNED_BIN
+USR
+FALL_MASK
+00000000000100000000000000000011
+PARAMETER_UNSIGNED_BIN
+USR
+STRETCH
+10000000
+PARAMETER_SIGNED_DEC
+USR
+}
+# hierarchies {
+gpio_system:u_sys
+}
+# macro_sequence
+
+# end
+# entity
+gpio_demo_seq
+# storage
+db|mid.(3).cnf
+db|mid.(3).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|gpio_demo_seq.v
+7cdfaa761a044406e998d1160d9849
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# user_parameter {
+EXP_ID
+01000111010100000100100100000001
+PARAMETER_UNSIGNED_BIN
+DEF
+DIR_VAL
+11111111111111111111111111111111
+PARAMETER_UNSIGNED_BIN
+DEF
+RISE_MASK
+00000000000111000000000000000001
+PARAMETER_UNSIGNED_BIN
+USR
+FALL_MASK
+00000000000100000000000000000011
+PARAMETER_UNSIGNED_BIN
+USR
+}
+# hierarchies {
+gpio_system:u_sys|gpio_demo_seq:u_seq
+}
+# macro_sequence
+
+# end
+# entity
+apb_master
+# storage
+db|mid.(4).cnf
+db|mid.(4).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|apb_master.v
+8c37812969f3fdc1ac5adadd59a67c9
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# hierarchies {
+gpio_system:u_sys|apb_master:u_mst
+}
+# macro_sequence
+
+# end
+# entity
+apb_gpio
+# storage
+db|mid.(5).cnf
+db|mid.(5).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|apb_gpio.v
+dcc928a94bce6b47e77423529ebdb15
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# user_parameter {
+N
+21
+PARAMETER_SIGNED_DEC
+USR
+WAIT_STATES
+0
+PARAMETER_SIGNED_DEC
+DEF
+ID
+01000111010100000100100100000001
+PARAMETER_UNSIGNED_BIN
+DEF
+}
+# hierarchies {
+gpio_system:u_sys|apb_gpio:u_gpio
+}
+# macro_sequence
+
+# end
+# entity
+byte_reg
+# storage
+db|mid.(6).cnf
+db|mid.(6).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|byte_reg.v
+312671368d8b8f6ed1753b18b6a490
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# user_parameter {
+W
+32
+PARAMETER_SIGNED_DEC
+DEF
+RESET_VAL
+00000000000000000000000000000000
+PARAMETER_UNSIGNED_BIN
+DEF
+MASK
+00000000000111111111111111111111
+PARAMETER_UNSIGNED_BIN
+USR
+}
+# hierarchies {
+gpio_system:u_sys|apb_gpio:u_gpio|byte_reg:u_data_out
+gpio_system:u_sys|apb_gpio:u_gpio|byte_reg:u_dir
+gpio_system:u_sys|apb_gpio:u_gpio|byte_reg:u_int_en
+gpio_system:u_sys|apb_gpio:u_gpio|byte_reg:u_int_rise
+gpio_system:u_sys|apb_gpio:u_gpio|byte_reg:u_int_fall
+}
+# macro_sequence
+
+# end
+# entity
+sync_2ff
+# storage
+db|mid.(7).cnf
+db|mid.(7).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|sync_2ff.v
+3af6ec9b83299a82991d5b7046a4b9b
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# user_parameter {
+N
+21
+PARAMETER_SIGNED_DEC
+USR
+}
+# hierarchies {
+gpio_system:u_sys|apb_gpio:u_gpio|sync_2ff:u_sync
+}
+# macro_sequence
+
+# end
+# entity
+gpio_irq
+# storage
+db|mid.(8).cnf
+db|mid.(8).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|gpio_irq.v
+783c4a7c44455fc87f06a98d8862d22
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# user_parameter {
+N
+21
+PARAMETER_SIGNED_DEC
+USR
+}
+# hierarchies {
+gpio_system:u_sys|apb_gpio:u_gpio|gpio_irq:u_irq
+}
+# macro_sequence
+
+# end
+# entity
+edge_detect
+# storage
+db|mid.(9).cnf
+db|mid.(9).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|edge_detect.v
+dcde3dfb29c96283298ace88bc53551
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# user_parameter {
+N
+21
+PARAMETER_SIGNED_DEC
+USR
+}
+# hierarchies {
+gpio_system:u_sys|apb_gpio:u_gpio|gpio_irq:u_irq|edge_detect:u_edge
+}
+# macro_sequence
+
+# end
+# entity
+pulse_stretch
+# storage
+db|mid.(10).cnf
+db|mid.(10).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|pulse_stretch.v
+70a212366d15c12fc17349031e6c8aa
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# user_parameter {
+LEN
+10000000
+PARAMETER_SIGNED_DEC
+USR
+CW
+24
+PARAMETER_SIGNED_DEC
+DEF
+}
+# hierarchies {
+gpio_system:u_sys|pulse_stretch:u_str
+}
+# macro_sequence
+
+# end
+# entity
+hex7seg
+# storage
+db|mid.(11).cnf
+db|mid.(11).cnf
+# logic_option {
+AUTO_RAM_RECOGNITION
+ON
+}
+# case_sensitive
+# source_file
+T1_apb_gpio|rtl|hex7seg.v
+b348fb62add6c48d314794f8fed3fc
+8
+# internal_option {
+HDL_INITIAL_FANOUT_LIMIT
+OFF
+AUTO_RESOURCE_SHARING
+OFF
+AUTO_RAM_RECOGNITION
+ON
+AUTO_ROM_RECOGNITION
+ON
+IGNORE_VERILOG_INITIAL_CONSTRUCTS
+OFF
+VERILOG_CONSTANT_LOOP_LIMIT
+5000
+VERILOG_NON_CONSTANT_LOOP_LIMIT
+250
+}
+# hierarchies {
+hex7seg:h0
+hex7seg:h1
+hex7seg:h2
+hex7seg:h3
+hex7seg:h4
+hex7seg:h5
+hex7seg:h6
+hex7seg:h7
+}
+# macro_sequence
+
+# end
+# complete
+

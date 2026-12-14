@@ -1,0 +1,18 @@
+
+State Machine - |de2_top|gpio_system:u_sys|apb_master:u_mst|state
+Name state.IDLE state.ACCESS state.SETUP 
+state.IDLE 0 0 0 
+state.SETUP 1 0 1 
+state.ACCESS 1 1 0 
+
+State Machine - |de2_top|gpio_system:u_sys|gpio_demo_seq:u_seq|state
+Name state.S_RDST state.S_WROUT state.S_RDIN state.S_EN state.S_FALL state.S_RISE state.S_DIR state.S_ID state.S_CLR 
+state.S_ID 0 0 0 0 0 0 0 0 0 
+state.S_DIR 0 0 0 0 0 0 1 1 0 
+state.S_RISE 0 0 0 0 0 1 0 1 0 
+state.S_FALL 0 0 0 0 1 0 0 1 0 
+state.S_EN 0 0 0 1 0 0 0 1 0 
+state.S_RDIN 0 0 1 0 0 0 0 1 0 
+state.S_WROUT 0 1 0 0 0 0 0 1 0 
+state.S_RDST 1 0 0 0 0 0 0 1 0 
+state.S_CLR 0 0 0 0 0 0 0 1 1 

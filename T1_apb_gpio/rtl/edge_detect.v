@@ -1,8 +1,7 @@
+`timescale 1ns/1ps
 // ============================================================================
 // edge_detect.v  -  Rising / falling edge detector (one per bit)
 // T1 APB GPIO  |  Step 1 : basic circuits
-// The input MUST already be synchronous to clk (use sync_2ff first).
-// rise/fall are one-clock pulses in the cycle after the input changed.
 // ============================================================================
 module edge_detect #(
     parameter N = 1
@@ -20,8 +19,6 @@ module edge_detect #(
         else        d_q <= d;
     end
 
-    // TODO 1.2: Compare the present value d with the previous value d_q (bitwise).
-    //   (replace the placeholder line(s) below with your design)
-    assign rise = {N{1'b0}};
-    assign fall = {N{1'b0}};
+    assign rise = d & ~d_q;
+    assign fall = ~d & d_q;
 endmodule

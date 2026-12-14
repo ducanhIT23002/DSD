@@ -1,18 +1,7 @@
+`timescale 1ns/1ps
 // ============================================================================
 // apb_gpio.v  -  AMBA APB4 GPIO peripheral with edge interrupts
 // T1 APB GPIO  |  Step 4 : full peripheral
-//
-// Register map (byte offsets, 32-bit registers, bits >= N read as 0)
-//   0x00 DATA_OUT   RW   value driven on output pins
-//   0x04 DATA_IN    RO   synchronized pin values
-//   0x08 DIR        RW   1 = pin is an output (gpio_oe)
-//   0x0C INT_ENABLE RW   1 = pending status bit raises irq
-//   0x10 INT_RISE   RW   1 = rising edge sets INT_STATUS
-//   0x14 INT_FALL   RW   1 = falling edge sets INT_STATUS (both = any edge)
-//   0x18 INT_STATUS W1C  pending edge events, write 1 to clear
-//   0x1C ID         RO   peripheral identification (ID parameter)
-//   other offsets   -> PSLVERR = 1 (read data 0, nothing written)
-//   write to RO     -> PSLVERR = 1 (nothing written)
 // ============================================================================
 module apb_gpio #(
     parameter        N           = 16,            // number of GPIO pins (1..32)
@@ -48,7 +37,7 @@ module apb_gpio #(
     // Wait-state generator: PREADY goes high after WAIT_STATES ACCESS cycles
     reg [3:0] wcnt;
     always @(posedge PCLK or negedge PRESETn) begin
-        if (!PRESETn)                       wcnt <= 4'd0;
+        if (!PRESETn)                        wcnt <= 4'd0;
         else if (PSEL && PENABLE && !PREADY) wcnt <= wcnt + 4'd1;
         else                                 wcnt <= 4'd0;
     end
@@ -57,15 +46,11 @@ module apb_gpio #(
     // ------------------------------------------------------------------ 4.2
     // Address decode and error detection
     wire [2:0] idx      = PADDR[4:2];
-    // TODO 4.2: mapped = offset is inside 0x00..0x1C and word aligned; ro = DATA_IN or ID.
-    //   (replace the placeholder line(s) below with your design)
-    wire       mapped   = 1'b1;
-    wire       ro       = 1'b0;
+    wire       mapped   = (PADDR[11:5] == 7'd0) && (PADDR[1:0] == 2'b00);
+    wire       ro       = (idx == A_DATA_IN) || (idx == A_ID);
     wire       access   = PSEL && PENABLE && PREADY;      // last cycle of a transfer
     wire       err      = !mapped || (PWRITE && ro);
-    // TODO 4.3: A register is written only in the completing ACCESS cycle of a legal write.
-    //   (replace the placeholder line(s) below with your design)
-    wire       wr_en    = 1'b0;
+    wire       wr_en    = access && PWRITE && !err;
 
     // ------------------------------------------------------------------ 4.4
     // Registers (byte strobes handled by byte_reg)
@@ -109,9 +94,17 @@ module apb_gpio #(
         if (PSEL && PENABLE) begin
             PSLVERR = PREADY && err;
             if (!PWRITE && mapped) begin
-                // TODO 4.5: Select the register addressed by idx.
-                //   (replace the placeholder line(s) below with your design)
-                PRDATA = 32'h0;   // <-- case statement over idx
+                case (idx)
+                    A_DATA_OUT : PRDATA = r_data_out;
+                    A_DATA_IN  : PRDATA = pin_sync_32;
+                    A_DIR      : PRDATA = r_dir;
+                    A_INT_EN   : PRDATA = r_int_en;
+                    A_INT_RISE : PRDATA = r_int_rise;
+                    A_INT_FALL : PRDATA = r_int_fall;
+                    A_INT_STAT : PRDATA = int_status_32;
+                    A_ID       : PRDATA = ID;
+                    default    : PRDATA = 32'h0;
+                endcase
             end
         end
     end

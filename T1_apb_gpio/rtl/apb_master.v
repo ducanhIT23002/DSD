@@ -1,10 +1,7 @@
+`timescale 1ns/1ps
 // ============================================================================
 // apb_master.v  -  APB4 master: turns one command into one APB transfer
 // T1 APB GPIO  |  Step 6 : system
-//   IDLE   : cmd_ready = 1, wait for cmd_valid
-//   SETUP  : PSEL = 1, PENABLE = 0  (exactly one clock)
-//   ACCESS : PSEL = 1, PENABLE = 1  (until PREADY = 1)
-//   then rsp_valid = 1 for one clock with rsp_rdata / rsp_err
 // ============================================================================
 module apb_master (
     input  wire        clk,
@@ -46,18 +43,26 @@ module apb_master (
             rsp_valid <= 1'b0;
             case (state)
                 IDLE: if (cmd_valid) begin
-                    // TODO 6.1: Latch the command, drive PSEL=1 PENABLE=0 and go to SETUP.
-                    //   (replace the placeholder line(s) below with your design)
-                    state <= IDLE;
+                    PSEL    <= 1'b1;
+                    PENABLE <= 1'b0;
+                    PWRITE  <= cmd_write;
+                    PADDR   <= cmd_addr;
+                    PWDATA  <= cmd_wdata;
+                    PSTRB   <= cmd_write ? cmd_strb : 4'b0000;
+                    state   <= SETUP;
                 end
                 SETUP: begin
                     PENABLE <= 1'b1;
                     state   <= ACCESS;
                 end
                 ACCESS: if (PREADY) begin
-                    // TODO 6.2: Transfer completes: capture PRDATA/PSLVERR, pulse rsp_valid, return to IDLE.
-                    //   (replace the placeholder line(s) below with your design)
-                    state <= ACCESS;
+                    rsp_rdata <= PRDATA;
+                    rsp_err   <= PSLVERR;
+                    rsp_valid <= 1'b1;
+                    PSEL      <= 1'b0;
+                    PENABLE   <= 1'b0;
+                    PSTRB     <= 4'b0000;
+                    state     <= IDLE;
                 end
                 default: state <= IDLE;
             endcase

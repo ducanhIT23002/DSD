@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Mon Dec 14 10:01:47 2026
+Quartus II Version : 9.0 Build 132 02/25/2009 SJ Full Version
+Revision Name : mid
+Top-level Entity Name : de2_top
+Family : Cyclone II
+Total logic elements : 628
+    Total combinational functions : 384
+    Dedicated logic registers : 360
+Total registers : 360
+Total pins : 106
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

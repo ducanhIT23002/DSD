@@ -1,8 +1,7 @@
+`timescale 1ns/1ps
 // ============================================================================
 // byte_reg.v  -  Read/write register with byte write strobes
 // T1 APB GPIO  |  Step 2 : building blocks
-// One byte lane i (bits 8i+7 .. 8i) is written only when we=1 AND strb[i]=1.
-// MASK marks the implemented bits: unimplemented bits always read 0.
 // ============================================================================
 module byte_reg #(
     parameter          W         = 32,              // multiple of 8
@@ -21,9 +20,11 @@ module byte_reg #(
         if (!rst_n) begin
             q <= RESET_VAL & MASK;
         end else if (we) begin
-            // TODO 2.1: Loop over the byte lanes; copy wdata[8*i +: 8] (AND MASK) only when strb[i]=1.
-            //   (replace the placeholder line(s) below with your design)
-            q <= q;   // <-- replace by the byte-lane loop
+            for (i = 0; i < W/8; i = i + 1) begin
+                if (strb[i]) begin
+                    q[8*i +: 8] <= wdata[8*i +: 8] & MASK[8*i +: 8];
+                end
+            end
         end
     end
 endmodule

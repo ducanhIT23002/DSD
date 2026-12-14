@@ -1,14 +1,7 @@
+`timescale 1ns/1ps
 // ============================================================================
 // gpio_demo_seq.v  -  "Software" for the board demo, written as an FSM
 // T1 APB GPIO  |  Step 6 : system
-// It plays the role of a CPU running this program:
-//     id = rd(ID);  if (id != EXP_ID) id_err = 1;
-//     wr(DIR, DIR_VAL); wr(INT_RISE, RISE); wr(INT_FALL, FALL); wr(INT_ENABLE, RISE|FALL);
-//     forever {
-//         din = rd(DATA_IN);  wr(DATA_OUT, din);         // switches -> LEDs over APB
-//         if (irq) { st = rd(INT_STATUS); wr(INT_STATUS, st); irq_count++; }
-//     }
-// Every rd/wr is one command to apb_master; the FSM waits for rsp_valid.
 // ============================================================================
 module gpio_demo_seq #(
     parameter [31:0] EXP_ID    = 32'h4750_4901,
@@ -47,15 +40,15 @@ module gpio_demo_seq #(
     always @(*) begin
         c_wr = 1'b0; c_addr = 12'h000; c_data = 32'h0;
         case (state)
-            S_ID   : begin c_wr = 1'b0; c_addr = 12'h01C;                         end
-            S_DIR  : begin c_wr = 1'b1; c_addr = 12'h008; c_data = DIR_VAL;        end
-            S_RISE : begin c_wr = 1'b1; c_addr = 12'h010; c_data = RISE_MASK;      end
-            S_FALL : begin c_wr = 1'b1; c_addr = 12'h014; c_data = FALL_MASK;      end
+            S_ID   : begin c_wr = 1'b0; c_addr = 12'h01C;                              end
+            S_DIR  : begin c_wr = 1'b1; c_addr = 12'h008; c_data = DIR_VAL;             end
+            S_RISE : begin c_wr = 1'b1; c_addr = 12'h010; c_data = RISE_MASK;           end
+            S_FALL : begin c_wr = 1'b1; c_addr = 12'h014; c_data = FALL_MASK;           end
             S_EN   : begin c_wr = 1'b1; c_addr = 12'h00C; c_data = RISE_MASK | FALL_MASK; end
-            S_RDIN : begin c_wr = 1'b0; c_addr = 12'h004;                         end
-            S_WROUT: begin c_wr = 1'b1; c_addr = 12'h000; c_data = din_shown;      end
-            S_RDST : begin c_wr = 1'b0; c_addr = 12'h018;                         end
-            S_CLR  : begin c_wr = 1'b1; c_addr = 12'h018; c_data = st;             end
+            S_RDIN : begin c_wr = 1'b0; c_addr = 12'h004;                              end
+            S_WROUT: begin c_wr = 1'b1; c_addr = 12'h000; c_data = din_shown;           end
+            S_RDST : begin c_wr = 1'b0; c_addr = 12'h018;                              end
+            S_CLR  : begin c_wr = 1'b1; c_addr = 12'h018; c_data = st;                  end
             default: ;
         endcase
     end
@@ -74,9 +67,41 @@ module gpio_demo_seq #(
             end else if (rsp_valid) begin                  // command finished
                 busy <= 1'b0;
                 if (rsp_err) bus_err <= 1'b1;
-                // TODO 6.3: Use the response and choose the next state (see the program above).
-                //   (replace the placeholder line(s) below with your design)
-                state <= state;
+                case (state)
+                    S_ID: begin
+                        if (rsp_rdata != EXP_ID) id_err <= 1'b1;
+                        state <= S_DIR;
+                    end
+                    S_DIR: begin
+                        state <= S_RISE;
+                    end
+                    S_RISE: begin
+                        state <= S_FALL;
+                    end
+                    S_FALL: begin
+                        state <= S_EN;
+                    end
+                    S_EN: begin
+                        state <= S_RDIN;
+                    end
+                    S_RDIN: begin
+                        din_shown <= rsp_rdata;
+                        state <= S_WROUT;
+                    end
+                    S_WROUT: begin
+                        if (irq) state <= S_RDST;
+                        else     state <= S_RDIN;
+                    end
+                    S_RDST: begin
+                        st <= rsp_rdata;
+                        state <= S_CLR;
+                    end
+                    S_CLR: begin
+                        if (st != 32'h0) irq_count <= irq_count + 8'd1;
+                        state <= S_RDIN;
+                    end
+                    default: state <= S_ID;
+                endcase
             end
         end
     end

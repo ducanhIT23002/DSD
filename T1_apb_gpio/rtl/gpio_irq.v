@@ -1,10 +1,7 @@
+`timescale 1ns/1ps
 // ============================================================================
 // gpio_irq.v  -  Per-pin edge interrupt unit with W1C status register
 // T1 APB GPIO  |  Step 3 : building blocks
-//   event[i]  = (rise[i] & INT_RISE[i]) | (fall[i] & INT_FALL[i])
-//   STATUS[i] : set by event[i], cleared by writing 1 (W1C). Set wins.
-//   irq       = OR of (STATUS & INT_ENABLE)
-// Both INT_RISE and INT_FALL = 1 gives "both edges".
 // ============================================================================
 module gpio_irq #(
     parameter N = 16
@@ -30,13 +27,10 @@ module gpio_irq #(
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) status <= {N{1'b0}};
         else begin
-            // TODO 3.1: Clear the bits in clr_v, then set the bits in event_v (set has priority).
-            //   (replace the placeholder line(s) below with your design)
-            status <= status;   // <-- W1C clear + event set
+            // Clear bits selected by W1C, then set new edge events (set wins)
+            status <= (status & ~clr_v) | event_v;
         end
     end
 
-    // TODO 3.2: irq is 1 when any pending status bit is also enabled.
-    //   (replace the placeholder line(s) below with your design)
-    assign irq = 1'b0;
+    assign irq = |(status & int_en);
 endmodule

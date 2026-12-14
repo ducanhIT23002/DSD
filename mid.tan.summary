@@ -1,0 +1,56 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 4.870 ns
+From           : SW[14]
+To             : gpio_system:u_sys|apb_gpio:u_gpio|sync_2ff:u_sync|meta[14]
+From Clock     : --
+To Clock       : CLOCK_50
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 11.728 ns
+From           : gpio_system:u_sys|gpio_demo_seq:u_seq|din_shown[14]
+To             : HEX5[4]
+From Clock     : CLOCK_50
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 0.376 ns
+From           : SW[1]
+To             : gpio_system:u_sys|apb_gpio:u_gpio|sync_2ff:u_sync|meta[1]
+From Clock     : --
+To Clock       : CLOCK_50
+Failed Paths   : 0
+
+Type           : Clock Setup: 'CLOCK_50'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 200.08 MHz ( period = 4.998 ns )
+From           : gpio_system:u_sys|apb_master:u_mst|PADDR[3]
+To             : gpio_system:u_sys|apb_master:u_mst|rsp_rdata[7]
+From Clock     : CLOCK_50
+To Clock       : CLOCK_50
+Failed Paths   : 0
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+--------------------------------------------------------------------------------------
+
