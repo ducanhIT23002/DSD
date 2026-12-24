@@ -1,5 +1,5 @@
 Flow report for mid
-Mon Dec 14 10:01:54 2026
+Sun Dec 20 15:57:29 2026
 Quartus II Version 9.0 Build 132 02/25/2009 SJ Full Version
 
 
@@ -38,7 +38,7 @@ applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Flow Summary                                                                  ;
 +------------------------------------+------------------------------------------+
-; Flow Status                        ; Successful - Mon Dec 14 10:01:54 2026    ;
+; Flow Status                        ; Successful - Sun Dec 20 15:57:29 2026    ;
 ; Quartus II Version                 ; 9.0 Build 132 02/25/2009 SJ Full Version ;
 ; Revision Name                      ; mid                                      ;
 ; Top-level Entity Name              ; de2_top                                  ;
@@ -63,7 +63,7 @@ applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/14/2026 10:01:45 ;
+; Start date & time ; 12/20/2026 15:57:16 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; mid                 ;
 +-------------------+---------------------+
@@ -74,7 +74,7 @@ applicable agreement for further details.
 +------------------------------------+-------------------------------+---------------+-------------+----------------+
 ; Assignment Name                    ; Value                         ; Default Value ; Entity Name ; Section Id     ;
 +------------------------------------+-------------------------------+---------------+-------------+----------------+
-; COMPILER_SIGNATURE_ID              ; 9413552859158.179721730518168 ; --            ; --          ; --             ;
+; COMPILER_SIGNATURE_ID              ; 9413552859158.179775703601996 ; --            ; --          ; --             ;
 ; MAX_CORE_JUNCTION_TEMP             ; 85                            ; --            ; --          ; --             ;
 ; MIN_CORE_JUNCTION_TEMP             ; 0                             ; --            ; --          ; --             ;
 ; PARTITION_COLOR                    ; 16764057                      ; --            ; de2_top     ; Top            ;
@@ -89,11 +89,11 @@ applicable agreement for further details.
 +-------------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name             ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +-------------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis    ; 00:00:01     ; 1.0                     ; 228 MB              ; 00:00:01                           ;
-; Fitter                  ; 00:00:03     ; 1.0                     ; 308 MB              ; 00:00:03                           ;
-; Assembler               ; 00:00:01     ; 1.0                     ; 271 MB              ; 00:00:01                           ;
-; Classic Timing Analyzer ; 00:00:00     ; 1.0                     ; 181 MB              ; 00:00:00                           ;
-; Total                   ; 00:00:05     ; --                      ; --                  ; 00:00:05                           ;
+; Analysis & Synthesis    ; 00:00:03     ; 1.0                     ; 229 MB              ; 00:00:02                           ;
+; Fitter                  ; 00:00:04     ; 1.0                     ; 308 MB              ; 00:00:03                           ;
+; Assembler               ; 00:00:03     ; 1.0                     ; 271 MB              ; 00:00:02                           ;
+; Classic Timing Analyzer ; 00:00:00     ; 1.0                     ; 182 MB              ; 00:00:00                           ;
+; Total                   ; 00:00:10     ; --                      ; --                  ; 00:00:07                           ;
 +-------------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
